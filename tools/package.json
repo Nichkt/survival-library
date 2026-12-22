@@ -1,0 +1,9 @@
+{
+  "name": "survival-library-archive-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local archive extraction tools for rebuilding the survival library.",
+  "dependencies": {
+    "node-unrar-js": "2.0.2"
+  }
+}

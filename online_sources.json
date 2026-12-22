@@ -1,0 +1,168 @@
+[
+  {
+    "id": "ready-kit",
+    "title": "Build an Emergency Kit",
+    "subtitle": "Basic supplies and household preparedness",
+    "description": "Ready.gov guidance on assembling supplies for several days without outside help.",
+    "category": "outdoors",
+    "publisher": "Ready.gov / FEMA",
+    "url": "https://www.ready.gov/kit",
+    "keywords": ["emergency kit", "supplies", "preparedness", "go bag"],
+    "featured": 20
+  },
+  {
+    "id": "ready-plan",
+    "title": "Make a Family Emergency Plan",
+    "subtitle": "Communication, meeting places, and household planning",
+    "description": "Official guidance and a planning form for reconnecting and responding as a household.",
+    "category": "field",
+    "publisher": "Ready.gov / FEMA",
+    "url": "https://www.ready.gov/plan",
+    "keywords": ["family emergency plan", "communication", "evacuation", "preparedness"],
+    "featured": 21
+  },
+  {
+    "id": "cdc-water",
+    "title": "How to Make Water Safe in an Emergency",
+    "subtitle": "Bottled, boiled, treated, and filtered water",
+    "description": "CDC guidance on safer drinking water when a normal supply is unavailable or unsafe.",
+    "category": "water",
+    "publisher": "Centers for Disease Control and Prevention",
+    "url": "https://www.cdc.gov/water-emergency/about/index.html",
+    "keywords": ["water", "drinking water", "water treatment", "boiling", "disinfection", "filtration"],
+    "featured": 22
+  },
+  {
+    "id": "redcross-first-aid",
+    "title": "First Aid Steps",
+    "subtitle": "Check, call, and care",
+    "description": "American Red Cross guidance for immediate care and when to call emergency services.",
+    "category": "medical",
+    "publisher": "American Red Cross",
+    "url": "https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps",
+    "keywords": ["first aid", "emergency care", "CPR", "medical", "911"],
+    "featured": 23
+  },
+  {
+    "id": "ready-evacuation",
+    "title": "Evacuation and Shelter Planning",
+    "subtitle": "Routes, destinations, and local instructions",
+    "description": "Ready.gov guidance for planning where to go and how to leave safely when advised.",
+    "category": "shelter",
+    "publisher": "Ready.gov / FEMA",
+    "url": "https://www.ready.gov/evacuation",
+    "keywords": ["evacuation", "shelter", "routes", "emergency planning"],
+    "featured": 24
+  },
+  {
+    "id": "usda-food",
+    "title": "Keeping Food Safe During an Emergency",
+    "subtitle": "Power outages, refrigeration, and food safety",
+    "description": "USDA guidance for keeping refrigerated and frozen food safe during emergencies.",
+    "category": "food",
+    "publisher": "USDA Food Safety and Inspection Service",
+    "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during",
+    "keywords": ["food safety", "power outage", "refrigeration", "freezer", "food storage"],
+    "featured": 25
+  },
+  {
+    "id": "noaa-preparedness",
+    "title": "Weather Preparedness",
+    "subtitle": "Hazard awareness and family readiness",
+    "description": "National Weather Service resources for preparing for hazardous weather and staying informed.",
+    "category": "field",
+    "publisher": "National Weather Service / NOAA",
+    "url": "https://www.weather.gov/safety/preparedness",
+    "keywords": ["weather", "alerts", "storms", "floods", "preparedness", "NOAA"],
+    "featured": 26
+  },
+  {
+    "id": "nps-leave-no-trace",
+    "title": "Leave No Trace: Seven Principles",
+    "subtitle": "Low-impact outdoor travel and camping",
+    "description": "National Park Service guidance for responsible camping, wildlife distance, and outdoor travel.",
+    "category": "outdoors",
+    "publisher": "National Park Service",
+    "url": "https://go.nps.gov/leave_no_trace",
+    "keywords": ["camping", "outdoors", "wildlife", "leave no trace", "navigation"],
+    "featured": 27
+  },
+  {
+    "id": "ready-power",
+    "title": "Power Outages",
+    "subtitle": "Household safety and backup planning",
+    "description": "Ready.gov guidance on outages, carbon monoxide safety, food, and power-dependent needs.",
+    "category": "shelter",
+    "publisher": "Ready.gov / FEMA",
+    "url": "https://www.ready.gov/power-outages",
+    "keywords": ["power outage", "electricity", "carbon monoxide", "generator", "shelter"],
+    "featured": 28
+  },
+  {
+    "id": "redcross-kit",
+    "title": "What to Include in a Survival Kit",
+    "subtitle": "Supplies for home and evacuation",
+    "description": "American Red Cross guidance on water, food, first aid, and other household emergency supplies.",
+    "category": "outdoors",
+    "publisher": "American Red Cross",
+    "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html",
+    "keywords": ["survival kit", "supplies", "water", "food", "first aid"],
+    "featured": 29
+  },
+  {
+    "id": "cdc-sanitation",
+    "title": "Prevent Illness After a Disaster",
+    "subtitle": "Safe water, food, and sanitation",
+    "description": "CDC guidance for reducing illness after disasters through safer water, food, and hygiene.",
+    "category": "water",
+    "publisher": "Centers for Disease Control and Prevention",
+    "url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "keywords": ["sanitation", "hygiene", "disaster", "safe water", "food safety"],
+    "featured": 30
+  },
+  {
+    "id": "fema-food-water",
+    "title": "Food and Water in an Emergency",
+    "subtitle": "Official FEMA emergency reference",
+    "description": "A FEMA reference on emergency food and water supplies, storage, and sanitation.",
+    "category": "water",
+    "publisher": "Federal Emergency Management Agency",
+    "url": "https://www.fema.gov/pdf/library/f%26web.pdf",
+    "format": "PDF",
+    "keywords": ["FEMA", "food", "water", "emergency supplies", "sanitation"],
+    "featured": 31
+  },
+  {
+    "id": "hesperian-doctor",
+    "title": "Where There Is No Doctor",
+    "subtitle": "A Village Health Care Handbook",
+    "description": "Hesperian's official resource for its widely used community-health handbook.",
+    "category": "medical",
+    "publisher": "Hesperian Health Guides",
+    "url": "https://store.hesperian.org/products/where-there-is-no-doctor",
+    "keywords": ["community health", "village health", "medical", "Hesperian"],
+    "featured": 32
+  },
+  {
+    "id": "hesperian-dentist",
+    "title": "Where There Is No Dentist",
+    "subtitle": "Community dental-care reference",
+    "description": "Hesperian's official guide to dental-care reference material and chapter downloads.",
+    "category": "medical",
+    "publisher": "Hesperian Health Guides",
+    "url": "https://en.hesperian.org/hhg/Where_There_Is_No_Dentist",
+    "keywords": ["dental", "teeth", "oral health", "Hesperian"],
+    "featured": 33
+  },
+  {
+    "id": "ready-publications",
+    "title": "Ready.gov Publications",
+    "subtitle": "Free emergency-preparedness publications",
+    "description": "FEMA's collection of public preparedness brochures, checklists, and guides.",
+    "category": "field",
+    "publisher": "Ready.gov / FEMA",
+    "url": "https://www.ready.gov/publications",
+    "keywords": ["publications", "FEMA", "preparedness", "checklists", "guides"],
+    "featured": 34
+  }
+]

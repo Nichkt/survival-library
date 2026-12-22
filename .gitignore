@@ -1,0 +1,6 @@
+__pycache__/
+tools/node_modules/
+/documents/
+/data.js
+/search-index.js
+/security-preview.png
