@@ -229,6 +229,11 @@
     $("#stat-pages-label").textContent = state.edition === "public" ? "online & hosted" : "PDF pages";
     $("#stat-topics").textContent = library.formatCount(data.categories.length);
     $("#edition-label").textContent = state.edition === "public" ? "Public edition" : "Offline ready";
+    if (state.edition === "public") {
+      $("#privacy-title").textContent = "Public catalog. Private saves.";
+      $("#privacy-description").textContent = "Browse public references. Bookmarks stay on this device; local originals are not hosted.";
+      $("#hero-description").textContent = "A searchable collection of survival references. Find official resources, explore the catalog, and save useful links.";
+    }
   }
 
   function renderArchives() {
@@ -262,6 +267,7 @@
     const downloadLabel = downloadIsArchive ? "Download archive" : `Download ${fileFormat}`;
     const note = localOnly ? "This original is available only in the local edition. It is not hosted publicly because redistribution rights were not verified." :
       document.availability === "online" ? `This reference is hosted by ${document.publisher}. It opens on the publisher's official website.` :
+      document.availability === "public" ? "This public-release PDF is hosted on GitHub Pages. No account is required to open or download it." :
       document.issue ? "The original PDF has a damaged page structure; some pages may not open. The file is preserved for download." :
       document.format === "PDF" && !document.text ? "This PDF may be scanned. It is available to open, but its contents may not be searchable." :
       document.containsHtml ? "This archive contains HTML and image assets. Download the original archive to view them safely outside the website." :
