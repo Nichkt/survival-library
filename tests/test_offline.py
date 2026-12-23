@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from build_public import archive_content
+
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
@@ -69,7 +71,8 @@ class OfflineArchiveTests(unittest.TestCase):
                 self.assertIsNone(document["path"])
                 self.assertIsNone(document["download"])
                 self.assertEqual(document["files"], [])
-        self.assertEqual(self.archive.read("search-index.js"), (PUBLIC / "search-index.js").read_bytes())
+        self.assertEqual(self.archive.read("search-index.js"),
+                         archive_content("search-index.js", (PUBLIC / "search-index.js").read_bytes()))
 
     def test_all_offline_pages_work_without_external_assets(self):
         for document in self.data["documents"]:
@@ -94,9 +97,27 @@ class OfflineArchiveTests(unittest.TestCase):
         self.assertNotIn("store.hesperian.org", self.archive.read("data.js").decode("utf-8"))
 
     def test_archive_is_deterministic(self):
+        self.assertEqual(self.archive.namelist(), sorted(self.names))
         for info in self.archive.infolist():
             self.assertEqual(info.date_time, (1980, 1, 1, 0, 0, 0))
             self.assertEqual(info.create_system, 3)
+            self.assertEqual(info.compress_type, zipfile.ZIP_STORED)
+            self.assertEqual(info.compress_size, info.file_size)
+            self.assertEqual(info.external_attr, 0o100644 << 16)
+
+    def test_archive_normalizes_text_but_preserves_binaries(self):
+        for name in ("index.html", "styles.css", "library.js", "app.js", "favicon.svg", "search-index.js",
+                     "LICENSES.txt", "README-OFFLINE.txt", "serve.py", "Start Survival Library.cmd"):
+            source = (ROOT if name in {"serve.py", "Start Survival Library.cmd"} else PUBLIC) / name
+            self.assertEqual(self.archive.read(name), archive_content(name, source.read_bytes()), name)
+        for name in ("index.html", "styles.css", "library.js", "app.js", "favicon.svg", "search-index.js",
+                     "LICENSES.txt", "README-OFFLINE.txt", "serve.py"):
+            self.assertEqual(archive_content(name, b"a\r\nb\n"), b"a\nb\n", name)
+        self.assertEqual(archive_content("Start Survival Library.cmd", b"a\r\nb\n"), b"a\r\nb\r\n")
+        self.assertEqual(archive_content("documents/example.pdf", b"a\r\nb\n"), b"a\r\nb\n")
+        for name in self.names:
+            if name.startswith("resources/") and name.endswith(".html"):
+                self.assertEqual(self.archive.read(name), archive_content(name, (PUBLIC / name).read_bytes()), name)
 
 
 if __name__ == "__main__":

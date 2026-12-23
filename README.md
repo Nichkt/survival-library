@@ -39,6 +39,6 @@ npm test
 
 The builder defaults to the current user's Downloads folder. To use another location: `python build_library.py --downloads "C:\path\to\downloads"`. The RAR reader is only needed to rebuild supplementary RAR archives; it is not needed to open the website.
 
-To regenerate only the public edition from an existing local catalog, run `python build_public.py`. On a fresh GitHub checkout, `python build_public.py --package-only` regenerates the offline ZIP from committed public files without needing the private Downloads archives. GitHub Pages deploys `public/` through `.github/workflows/pages.yml`.
+To regenerate only the public edition from an existing local catalog, run `python build_public.py`. On a fresh GitHub checkout, `python build_public.py --package-only` regenerates the offline ZIP from committed public files without needing the private Downloads archives. The ZIP uses fixed metadata and stores files without a second compression pass so its bytes are reproducible across platforms. GitHub Pages deploys `public/` through `.github/workflows/pages.yml`.
 
 To refresh the linked-page copies, install `python -m pip install -r tools/requirements.txt` and run `python tools/offline_resources.py`. For sites that block automated requests, use `--capture-dir` with browser captures named `fieldnotes-capture-ID.html`. The generated offline HTML and official PDFs are committed; GitHub Actions does not fetch external pages during deployment.

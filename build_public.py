@@ -148,6 +148,15 @@ For emergencies, follow current local guidance and seek qualified help.
 """
 
 
+def archive_content(name, content):
+    suffix = Path(name).suffix.lower()
+    if suffix in {".html", ".js", ".css", ".svg", ".txt", ".py"}:
+        return content.replace(b"\r\n", b"\n")
+    if suffix == ".cmd":
+        return content.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return content
+
+
 def package(data, index):
     for document in data["documents"]:
         if document.get("availability") == "online" and document.get("offline"):
@@ -175,13 +184,13 @@ def package(data, index):
                     files[name] = (PUBLIC / name).read_bytes()
     offline_data = {**data, "edition": "offline"}
     files["data.js"] = serialize_js("SURVIVAL_DATA", offline_data).encode("utf-8")
-    with zipfile.ZipFile(PUBLIC / PACKAGE, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    with zipfile.ZipFile(PUBLIC / PACKAGE, "w", compression=zipfile.ZIP_STORED) as archive:
         for name, content in sorted(files.items()):
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             info.create_system = 3
             info.external_attr = 0o100644 << 16
-            archive.writestr(info, content, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            archive.writestr(info, archive_content(name, content))
     return len(files)
 
 
