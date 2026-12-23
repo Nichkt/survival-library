@@ -1,0 +1,7 @@
+<resources>
+    <color name="fieldnotes_dark">#142b25</color>
+    <color name="fieldnotes_green">#245b48</color>
+    <color name="fieldnotes_paper">#f6f5ef</color>
+    <color name="fieldnotes_orange">#e89c65</color>
+    <color name="fieldnotes_pdf">#17221e</color>
+</resources>

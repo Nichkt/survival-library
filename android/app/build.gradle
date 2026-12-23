@@ -1,0 +1,73 @@
+plugins {
+    id "com.android.application"
+}
+
+def signing = new Properties()
+def signingFile = rootProject.file("keystore.properties")
+if (signingFile.isFile()) {
+    signingFile.withInputStream { signing.load(it) }
+}
+
+def signingValue = { String name ->
+    System.getenv("FIELDNOTES_${name}") ?: signing.getProperty(name.toLowerCase().replace("_", "."))
+}
+
+android {
+    namespace "com.nicholaston.fieldnotes"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.nicholaston.fieldnotes"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        if (signingValue("KEYSTORE_PATH") && signingValue("KEYSTORE_PASSWORD") &&
+                signingValue("KEY_ALIAS") && signingValue("KEY_PASSWORD")) {
+            release {
+                def keystore = new File(signingValue("KEYSTORE_PATH"))
+                storeFile keystore.isAbsolute() ? keystore : rootProject.file(keystore)
+                storePassword signingValue("KEYSTORE_PASSWORD")
+                keyAlias signingValue("KEY_ALIAS")
+                keyPassword signingValue("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (signingConfigs.findByName("release")) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+def syncFieldnotesAssets = tasks.register("syncFieldnotesAssets", Exec) {
+    workingDir rootDir.parentFile
+    commandLine(System.getProperty("os.name").startsWith("Windows") ? "python" : "python3",
+            rootProject.file("sync_assets.py").absolutePath)
+    inputs.files(fileTree(new File(rootDir.parentFile, "public")) {
+        exclude "fieldnotes-offline.zip"
+    })
+    inputs.dir(rootProject.file("web"))
+    inputs.file(rootProject.file("sync_assets.py"))
+    outputs.dir(rootProject.file("app/src/main/assets"))
+}
+
+tasks.named("preBuild") {
+    dependsOn(syncFieldnotesAssets)
+}

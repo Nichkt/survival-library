@@ -1,0 +1,11 @@
+<resources>
+    <style name="Fieldnotes" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/fieldnotes_green</item>
+        <item name="android:colorPrimaryDark">@color/fieldnotes_dark</item>
+        <item name="android:colorAccent">@color/fieldnotes_orange</item>
+        <item name="android:windowBackground">@color/fieldnotes_paper</item>
+        <item name="android:statusBarColor">@color/fieldnotes_dark</item>
+        <item name="android:navigationBarColor">@color/fieldnotes_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

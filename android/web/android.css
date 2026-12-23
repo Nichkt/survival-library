@@ -1,0 +1,40 @@
+.detail-actions a[download] { display: none !important; }
+.android-privacy { margin: 13px 0 0; font-size: 12px; }
+.android-privacy a { color: #245b48; }
+
+@media (max-width: 680px) {
+  .topbar-inner { gap: 5px; }
+  .brand { min-width: 0; }
+  .brand strong { font-size: 19px; letter-spacing: -.6px; }
+  .brand small { font-size: 7px; }
+  .topbar-right { gap: 8px; }
+  .mobile-menu, .top-about { width: 44px; height: 44px; justify-content: center; }
+  .search { height: 48px; }
+  .search input { font-size: 16px; }
+  .quick-chip { min-height: 40px; font-size: 11px; }
+  .select-wrap select { min-height: 44px; font-size: 11px; }
+  .bookmark { width: 40px; height: 40px; }
+  .bookmark svg { width: 20px; height: 20px; }
+  .card-title { font-size: 14px; }
+  .card-description { font-size: 12px; min-height: 35px; }
+  .card-topic, .card-section, .card-footer { font-size: 10px; }
+  .detail-actions a, .detail-actions button { min-height: 44px; font-size: 13px; }
+  .dialog-close { width: 44px; height: 44px; }
+  .detail-body > p, .about-body > p { font-size: 14px; }
+  .detail-meta dt { font-size: 10px; }
+  .detail-meta dd { font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .hero-content { padding: 20px 17px 18px; }
+  .hero h1 { font-size: 34px; margin-top: 13px; }
+  .hero-content > p { margin-bottom: 13px; }
+  .hero-stats { margin-top: 13px; }
+  .quick { margin: 12px 0 18px; }
+  .results-heading { margin-bottom: 10px; }
+  .select-wrap select { min-width: 82px; max-width: 94px; font-size: 10px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .card { min-height: 170px; padding: 14px; }
+  .card-title { font-size: 16px; }
+  .card-description { font-size: 13px; }
+}

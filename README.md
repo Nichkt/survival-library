@@ -13,6 +13,12 @@ Government pages are copied when redistribution is permitted; third-party images
 - To use it on another computer, copy the entire project folder, including `documents/`, `data.js`, and `search-index.js`. Keep it private; it contains your supplied originals and is not intended for public redistribution.
 - For a public, shareable copy, use **Download offline site** on GitHub Pages. Extract `fieldnotes-offline.zip` and open `index.html`; no server or account is needed. The ZIP is also committed at `public/fieldnotes-offline.zip`.
 
+## Android app
+
+**Field notes: Offline survival guides** is a native Android wrapper around the public offline library. It bundles 22 redistributable PDFs, 15 linked resources with offline copies or summaries, and three supplemental official PDFs. It has no account, analytics, ads, or internet permission; external official links open in the device browser. The app includes a native PDF viewer, bookmarks, and a save-to-device action.
+
+See [Android build and Play publishing instructions](android/README.md). The [privacy policy](https://nichkt.github.io/survival-library/privacy.html) is published on GitHub Pages.
+
 ## What is included
 
 - Medical, Food and Water Part 2, Construction and Shelter, and selected field manuals are indexed.

@@ -1,0 +1,1 @@
+Initial release: browse 22 bundled PDFs and 15 offline linked resources, search the library, save bookmarks, and open PDFs without internet.

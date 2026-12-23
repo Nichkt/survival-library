@@ -7,7 +7,9 @@
     "build": "python build_library.py",
     "public": "python build_public.py",
     "start": "python serve.py",
+    "android:assets": "python android/sync_assets.py",
     "test": "node --test tests/library.test.cjs tests/catalog.test.cjs tests/public.test.cjs && python -m unittest discover -s tests -p test_*.py",
-    "test:public": "node --test tests/library.test.cjs tests/public.test.cjs && python -m unittest discover -s tests -p test_*.py"
+    "test:public": "node --test tests/library.test.cjs tests/public.test.cjs && python -m unittest discover -s tests -p test_*.py",
+    "test:android": "python -m unittest discover -s tests -p test_android.py"
   }
 }
