@@ -55,6 +55,7 @@
     edition: data.edition || "local",
   };
 
+  const publicEdition = state.edition !== "local";
   const categoryMap = new Map(data.categories.map((category) => [category.id, category]));
   const categoryCounts = library.categoryCounts(data.documents);
   const documentsById = new Map(data.documents.map((document) => [document.id, document]));
@@ -136,8 +137,9 @@
   function card(document) {
     const category = categoryMap.get(document.category);
     const saved = state.saved.has(document.id);
-    const localOnly = state.edition === "public" && document.availability === "local";
-    const meta = document.availability === "online" ? "Online" :
+    const localOnly = publicEdition && document.availability === "local";
+    const meta = document.availability === "online" ? document.offlineType === "summary" ? "Offline summary" :
+      document.offlineType === "pdf" ? "Offline PDF" : document.offline ? "Offline copy" : "Online" :
       localOnly ? "Local copy only" :
       document.pages != null ? `${library.formatCount(document.pages)} pages` : library.formatLabel(document.format);
     const size = document.availability === "online" ? document.publisher :
@@ -163,7 +165,7 @@
     $("#section-wrap").hidden = state.category === "all";
     series.innerHTML = `<option value="all">All collections</option>${(data.series || []).map((value) => `<option value="${escape(value)}">${escape(value)}</option>`).join("")}`;
     series.value = state.series;
-    if (state.edition === "public") {
+    if (publicEdition) {
       availability.querySelector('[value="local"]').textContent = "Local catalog only";
     } else {
       availability.querySelector('[value="accessible"]').hidden = true;
@@ -225,14 +227,22 @@
 
   function renderStats() {
     $("#stat-documents").textContent = library.formatCount(data.stats.documents);
-    $("#stat-pages").textContent = library.formatCount(state.edition === "public" ? data.stats.accessible : data.stats.pages);
-    $("#stat-pages-label").textContent = state.edition === "public" ? "online & hosted" : "PDF pages";
+    $("#stat-pages").textContent = library.formatCount(publicEdition ? data.stats.accessible : data.stats.pages);
+    $("#stat-pages-label").textContent = publicEdition ? "online & hosted" : "PDF pages";
     $("#stat-topics").textContent = library.formatCount(data.categories.length);
-    $("#edition-label").textContent = state.edition === "public" ? "Public edition" : "Offline ready";
+    $("#edition-label").textContent = state.edition === "offline" ? "Offline edition" : state.edition === "public" ? "Public edition" : "Offline ready";
+    $("#offline-download").hidden = state.edition !== "public";
+    if (state.edition === "public") {
+      $("#offline-download-note").textContent = `Includes the website, catalog, ${library.formatCount(data.stats.hosted)} public PDFs, and ${library.formatCount(data.stats.offlineResources)} offline page copies or summaries. Other external links need internet.`;
+    }
     if (state.edition === "public") {
       $("#privacy-title").textContent = "Public catalog. Private saves.";
       $("#privacy-description").textContent = "Browse public references. Bookmarks stay on this device; local originals are not hosted.";
       $("#hero-description").textContent = "A searchable collection of survival references. Find official resources, explore the catalog, and save useful links.";
+    } else if (state.edition === "offline") {
+      $("#privacy-title").textContent = "Offline copy. Private saves.";
+      $("#privacy-description").textContent = "Bundled files work without internet. Bookmarks stay on this device; other external links need a connection.";
+      $("#hero-description").textContent = "Your downloaded library includes the website, catalog, public PDFs, and offline copies or summaries of linked pages.";
     }
   }
 
@@ -246,10 +256,13 @@
         `Not indexed${archive.originalCount ? ` (${archive.originalCount})` : ""}`;
       return `<li><div><span>${escape(archive.name)}</span><span>${escape(status)}</span></div>${archive.note ? `<p>${escape(archive.note)}</p>` : ""}</li>`;
     }).join("");
-    if (state.edition === "public") {
-      $("#edition-note").textContent = "This public edition includes a searchable catalog, official online resources, and a small set of verified public-domain PDFs. Copyrighted originals are not hosted; their catalog entries remain visible as local-only references.";
-      $("#about-catalog-note").textContent = "The public edition searches titles, subtitles, topics, and short headings; it does not reproduce PDF text or snippets. Local-only entries are catalog records, not downloadable files. Only explicitly public-release government PDFs are hosted.";
-      $("#about-index").textContent = `All titles, subtitles, and topics are searchable. ${library.formatCount(data.stats.hosted)} public-domain PDFs are hosted, and ${library.formatCount(data.stats.online)} official online references are linked. Catalog generated ${data.generated}.`;
+    $("#licenses-note").hidden = !publicEdition;
+    if (publicEdition) {
+      $("#edition-note").textContent = state.edition === "offline" ?
+        "This downloaded edition includes the website, catalog, public PDFs, and offline copies or independently written summaries of linked resources. Other external links still require internet. Local-only originals are not bundled." :
+        "This public edition includes a searchable catalog, official online resources, and verified redistributable PDFs. The download button packages the website and bundled files for offline use. Local-only originals are not hosted.";
+      $("#about-catalog-note").textContent = "The public edition searches titles, subtitles, topics, and short headings; it does not reproduce PDF text or snippets. Local-only entries are catalog records, not downloadable files. Government pages are copied when permitted; Red Cross and Hesperian entries have independent offline summaries, not copies of their websites or books.";
+      $("#about-index").textContent = `All titles, subtitles, and topics are searchable. ${library.formatCount(data.stats.hosted)} public PDFs and ${library.formatCount(data.stats.offlineResources)} offline page copies or summaries are bundled. Catalog generated ${data.generated}.`;
     } else {
       $("#about-index").textContent = `Searchable words were indexed from ${library.formatCount(data.stats.indexed)} references; all titles, subtitles, and topics are searchable. ${library.formatCount(data.stats.online)} official online references are also included. Catalog generated ${data.generated}.`;
     }
@@ -258,16 +271,21 @@
   function detailFile(document) {
     const category = categoryMap.get(document.category);
     const saved = state.saved.has(document.id);
-    const localOnly = state.edition === "public" && document.availability === "local";
+    const localOnly = publicEdition && document.availability === "local";
     const open = !localOnly && (document.availability === "online" || library.viewable(document.format));
     const downloadIsArchive = /\.(zip|rar)$/i.test(document.download || "");
     const path = document.availability === "online" ? document.url : library.documentPath(document.path);
-    const download = !localOnly && document.download ? library.documentPath(document.download) : "";
+    const offline = library.offlinePath(document, state.edition);
+    const download = !localOnly && document.download ? library.documentPath(document.download) :
+      document.availability === "online" && document.offlineType === "pdf" ? offline : "";
     const fileFormat = document.format === "PDF" ? "PDF" : document.format === "TXT" ? "text" : "file";
-    const downloadLabel = downloadIsArchive ? "Download archive" : `Download ${fileFormat}`;
+    const downloadLabel = downloadIsArchive ? "Download archive" : document.availability === "online" && offline ? "Download offline PDF" : `Download ${fileFormat}`;
     const note = localOnly ? "This original is available only in the local edition. It is not hosted publicly because redistribution rights were not verified." :
-      document.availability === "online" ? `This reference is hosted by ${document.publisher}. It opens on the publisher's official website.` :
-      document.availability === "public" ? "This public-release PDF is hosted on GitHub Pages. No account is required to open or download it." :
+      document.availability === "online" ? document.offlineType === "summary" ? "An independently written offline summary is bundled. The publisher's official page is linked and requires internet access." :
+        document.offlineType === "pdf" ? "The official PDF is bundled and opens offline. The publisher's website link still requires internet." :
+        offline ? "An offline copy is bundled. Links to other pages may still require internet access." :
+        `This reference is hosted by ${document.publisher}. It opens on the publisher's official website.` :
+      document.availability === "public" ? state.edition === "offline" ? "This redistributable PDF is included in the offline download and opens without internet." : "This redistributable PDF is hosted on GitHub Pages. No account is required to open or download it." :
       document.issue ? "The original PDF has a damaged page structure; some pages may not open. The file is preserved for download." :
       document.format === "PDF" && !document.text ? "This PDF may be scanned. It is available to open, but its contents may not be searchable." :
       document.containsHtml ? "This archive contains HTML and image assets. Download the original archive to view them safely outside the website." :
@@ -297,7 +315,8 @@
         ${document.license ? `<div><dt>Public use</dt><dd>${escape(document.license)}</dd></div>` : ""}
       </dl>
       <div class="detail-actions">
-        ${open ? `<a class="primary" href="${escape(path)}" target="_blank" rel="noopener${document.availability === "online" ? " noreferrer" : ""}">${icon("external")}${document.availability === "online" ? "Visit official source" : `Open ${escape(fileFormat)}`}</a>` : ""}
+        ${offline ? `<a class="primary" href="${escape(offline)}" target="_blank" rel="noopener">${icon("external")}${document.offlineType === "summary" ? "Read offline summary" : document.offlineType === "pdf" ? "Open offline PDF" : "Open offline copy"}</a>` : ""}
+        ${open ? `<a${offline ? "" : ' class="primary"'} href="${escape(path)}" target="_blank" rel="noopener${document.availability === "online" ? " noreferrer" : ""}">${icon("external")}${document.availability === "online" ? "Visit official source" : `Open ${escape(fileFormat)}`}</a>` : ""}
         ${download ? `<a href="${escape(download)}" download>${icon("download")}${escape(downloadLabel)}</a>` : ""}
         ${localOnly ? `<button type="button" data-alternatives="${escape(document.category)}">${icon("search")}Find online alternatives</button>` : ""}
         <button class="${saved ? "active" : ""}" type="button" data-detail-save="${escape(document.id)}" aria-pressed="${saved}">${icon("bookmark")}${saved ? "Saved" : "Save reference"}</button>

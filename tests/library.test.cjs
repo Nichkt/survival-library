@@ -68,3 +68,17 @@ test("filters collections, sections and source availability", () => {
   assert.equal(library.availabilityMatches(grouped[2], "accessible", "public"), true);
   assert.equal(library.viewable("WEB"), true);
 });
+
+test("finds bundled offline copies and resolves their paths in each edition", () => {
+  const snapshot = { ...documents[0], id: "snapshot", availability: "online", offline: "resources/cdc-water.html" };
+  const hosted = { ...documents[1], id: "hosted", availability: "public" };
+  const local = { ...documents[2], id: "local", availability: "local" };
+  assert.equal(library.availabilityMatches(snapshot, "offline", "public"), true);
+  assert.equal(library.availabilityMatches(hosted, "offline", "offline"), true);
+  assert.equal(library.availabilityMatches(local, "offline", "public"), false);
+  assert.equal(library.availabilityMatches(local, "offline", "local"), true);
+  assert.equal(library.offlinePath(snapshot, "public"), "resources/cdc-water.html");
+  assert.equal(library.offlinePath(snapshot, "offline"), "resources/cdc-water.html");
+  assert.equal(library.offlinePath(snapshot, "local"), "public/resources/cdc-water.html");
+  assert.equal(library.offlinePath(local, "local"), "");
+});

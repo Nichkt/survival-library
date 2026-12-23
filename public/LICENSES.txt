@@ -1,0 +1,91 @@
+Fieldnotes: public redistribution and offline-use notes
+
+This is a free, noncommercial reference collection. The website code and catalog are separate from third-party documents.
+No endorsement by any agency or publisher is implied. Local-only catalog records are not included as files.
+
+Bundled PDFs (unchanged originals):
+- First Aid for Soldiers (documents/medical/c71b3534f6bf-first-aid-for-soldiers.pdf)
+  U.S. Department of the Army; approved for public release, distribution unlimited.
+- First Aid (FM 4-25.11) (documents/medical/fdef6fc19ab9-fm4-25-11.pdf)
+  U.S. Department of the Army, Navy, and Air Force; approved for public release, distribution unlimited.
+- Pandemic Flu Citizens Guide (documents/medical/91265bafd6c8-general-pandemic-flu-citizens-guide.pdf)
+  Creative Commons Attribution-ShareAlike 3.0 United States; unchanged copy.
+  Attribution: Sarah Booth and Kelsey Hills-Evans; Mid-Peninsula Citizen's Preparedness Committee.
+  Rights / official source: https://creativecommons.org/licenses/by-sa/3.0/us/
+- Modern Women of America Cookbook (documents/food-water-2/ea85456eca3f-modern-women-of-america-cookbook.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1913.
+  Attribution: Anna Claire Vangalder; Modern Woodmen of America; Google Books / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/modernwomenamer00amergoog
+- Riverside Recipe Book (documents/food-water-2/5fde07965128-riverside-recipe-book.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1890.
+  Attribution: Mrs. C. M. Lathrop; Google Books / Internet Archive digitization.
+  Rights / official source: https://www.loc.gov/item/08022862/
+- Second Parish Cookbook (documents/food-water-2/c3b16e9a6402-second-parish-cookbook.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1886.
+  Attribution: Parish Fair Committee; Google Books / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/secondparishcoo00unkngoog
+- The Belgian Cook Book (documents/food-water-2/c3fa28353d90-the-belgian-cook-book.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1915.
+  Attribution: Mrs. Brian Luck; Google Books / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/belgiancookbook00luckgoog
+- The Kirmess Cook Book (documents/food-water-2/09d7f1a205c2-the-kirmess-cook-book.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1887.
+  Attribution: Women's Educational and Industrial Union, Boston; Google Books digitization.
+  Rights / official source: https://books.google.com/books/about/The_Kirmess_Cook_book.html?id=eyQEAAAAYAAJ
+- The Pleasantville Cook Book (documents/food-water-2/062e9618a936-the-pleasantville-cook-book.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1894.
+  Attribution: Bertha M. Robbins, Mrs. J. H. Griffin, Lewis O. Clark; Google Books / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/pleasantvilleco00clargoog
+- Westminster Cook Book (documents/food-water-2/fafcb9d81e6a-westminster-cook-book.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1876.
+  Attribution: Hollowbush and Carey; Google Books / Internet Archive digitization.
+  Rights / official source: https://www.loc.gov/item/08028008/
+- Nature Observation and Wildlife Tracking (documents/food-water-2/d37f96c16d6c-naturobs.pdf)
+  Rick Curtis, Outdoor Action Program, Princeton University; free nonprofit educational distribution with attribution; commercial use prohibited.
+  Attribution: Rick Curtis, Outdoor Action Program, Princeton University.
+- Geyelins Poultry Breeding (documents/food-water-2/351269fcba5f-geyelins-poultry-breeding.pdf)
+  No known U.S. copyright restrictions on the text; original publication 1867 (public domain).
+  Attribution: George Kennedy Geyelin; Cornell University Library / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/cu31924090115142
+- Poultry Appliances and Handicraft (documents/food-water-2/44059e2fc0d6-poultry-appliances-and-handicraft.pdf)
+  No known U.S. copyright restrictions on the text; original publication 1902 (public domain).
+  Attribution: George B. Fiske; Cornell University Library / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/cu31924003144072
+- Canning Preserving and Pickling (documents/food-water-2/d9cf1f0c3402-canning-preserving-and-pickling.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1914.
+  Attribution: Marion Harris Neil; Google Books / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/canning-preserving-and-pickling-1914
+- Canning and Preserving 2 (documents/food-water-2/4321fbb9bc65-canning-and-preserving-2.pdf)
+  U.S. public-domain book; Google Books scan; original publication 1912.
+  Attribution: Sarah Tyson Heston Rorer; Google Books / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/canningandprese00roregoog
+- Canning Preserving and Jelly Making (documents/food-water-2/c26a888d3a88-canning-preserving-and-jelly-making.pdf)
+  No known U.S. copyright restrictions on the text; original publication 1915 (public domain).
+  Attribution: Janet McKenzie Hill; Cornell University Library / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/cu31924001742059
+- Food and Water in an Emergency (FEMA) (resources/fema-food-water.pdf)
+  U.S. Federal Emergency Management Agency; official public federal publication available for free distribution.
+  Rights / official source: https://www.fema.gov/pdf/library/f%26web.pdf
+- Preserving Vegetables by Salting Drying and Storing (documents/food-water-2/f60891d5cf18-preserving-vegetables-by-salting-drying-and-storing.pdf)
+  U.S. Food Administration, 1918; public-domain federal work; no known U.S. copyright restrictions on the text.
+  Attribution: United States Food Administration, Division of Home Conservation; Cornell University Library / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/cu31924003570318
+- Farm Buildings (documents/construction/8436e661de03-farm-buildings.pdf)
+  No known U.S. copyright restrictions on the text; original publication 1905 (public domain).
+  Attribution: Sanders Publishing Co.; Cornell University Library / Internet Archive digitization.
+  Rights / official source: https://archive.org/details/cu31924015223765
+- Continuity of Operations Planning (documents/field/0db70c8f6d56-continuity.pdf)
+  U.S. Army Corps of Engineers; approved for public release, distribution unlimited.
+- Collective Protection Shelters: CBR Design (documents/field/76d9d774da54-etl-1110-3-498-cbr-shelters.pdf)
+  U.S. Army Corps of Engineers; approved for public release, distribution unlimited.
+- Map Reading and Navigation (FM 3-25.26) (documents/field/239f940675e9-fm-3-25-26-mapreading-navigation.pdf)
+  U.S. Department of the Army; approved for public release, distribution unlimited.
+
+Offline copies of linked pages:
+- Government text snapshots are attributed to their agencies. Images, logos, scripts, and third-party assets are omitted.
+- CDC reuse policy: https://www.cdc.gov/other/agencymaterials.html
+- FEMA/Ready.gov publication terms: https://www.ready.gov/publications
+- NPS reuse policy: https://www.nps.gov/aboutus/disclaimer.htm
+- Red Cross and Hesperian offline pages are independently written summaries, not copies of their websites or books.
+- Red Cross terms: https://www.redcross.org/terms-of-use.html
+- Hesperian open copyright policy: https://hesperian.org/open-copyright-policy/

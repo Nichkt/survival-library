@@ -73,6 +73,10 @@
     if (availability === "accessible") {
       return ["online", "public"].includes(document.availability);
     }
+    if (availability === "offline") {
+      return Boolean(document.offline) || document.availability === "public" ||
+        edition === "local" && document.availability === "local";
+    }
     return document.availability === availability;
   }
 
@@ -178,6 +182,11 @@
     return encodeURI(path || "").replace(/#/g, "%23").replace(/\?/g, "%3F");
   }
 
+  function offlinePath(document, edition) {
+    if (!document.offline) return "";
+    return documentPath(edition === "local" ? `public/${document.offline}` : document.offline);
+  }
+
   const api = {
     normalize,
     queryTerms,
@@ -192,6 +201,7 @@
     escapeHTML,
     viewable,
     documentPath,
+    offlinePath,
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

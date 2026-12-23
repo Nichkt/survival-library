@@ -2,11 +2,12 @@
   "name": "fieldnotes-survival-library",
   "version": "1.0.0",
   "private": true,
-  "description": "A private offline website for a personal survival reference collection.",
+  "description": "A searchable survival reference library with a public GitHub Pages edition and offline download.",
   "scripts": {
     "build": "python build_library.py",
     "public": "python build_public.py",
     "start": "python serve.py",
-    "test": "node --test tests/library.test.cjs tests/catalog.test.cjs tests/public.test.cjs"
+    "test": "node --test tests/library.test.cjs tests/catalog.test.cjs tests/public.test.cjs && python -m unittest discover -s tests -p test_*.py",
+    "test:public": "node --test tests/library.test.cjs tests/public.test.cjs && python -m unittest discover -s tests -p test_*.py"
   }
 }

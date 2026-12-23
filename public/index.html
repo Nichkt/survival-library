@@ -7,11 +7,11 @@
   <meta name="description" content="A searchable survival reference library with official preparedness resources, topic filters, and bookmarks.">
   <title>Fieldnotes | Survival Library</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="data.js" defer></script>
-  <script src="search-index.js" defer></script>
-  <script src="library.js" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="data.js?v=2" defer></script>
+  <script src="search-index.js?v=2" defer></script>
+  <script src="library.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -114,6 +114,10 @@
             <div><strong id="stat-pages">0</strong><span id="stat-pages-label">PDF pages</span></div>
             <div><strong id="stat-topics">0</strong><span>topics</span></div>
           </div>
+          <div class="offline-download" id="offline-download" hidden>
+            <a id="offline-download-link" href="fieldnotes-offline.zip" download="fieldnotes-offline.zip"><svg><use href="#i-download"></use></svg>Download offline site <span>ZIP</span></a>
+            <p id="offline-download-note">Includes the website, catalog, bundled PDFs, and offline copies or summaries of linked pages. Other external links need internet.</p>
+          </div>
         </div>
       </section>
 
@@ -138,7 +142,7 @@
           <div class="controls">
             <label class="select-wrap"><span class="sr-only">Filter by collection</span><select id="series" aria-label="Filter by collection"><option value="all">All collections</option></select><svg><use href="#i-chevron"></use></svg></label>
             <label class="select-wrap" id="section-wrap" hidden><span class="sr-only">Filter by section</span><select id="section" aria-label="Filter by section"><option value="all">All sections</option></select><svg><use href="#i-chevron"></use></svg></label>
-            <label class="select-wrap"><span class="sr-only">Filter by source</span><select id="availability" aria-label="Filter by source"><option value="all">All sources</option><option value="accessible">Online &amp; hosted</option><option value="online">Online references</option><option value="local">Local originals</option></select><svg><use href="#i-chevron"></use></svg></label>
+            <label class="select-wrap"><span class="sr-only">Filter by source</span><select id="availability" aria-label="Filter by source"><option value="all">All sources</option><option value="accessible">Online &amp; hosted</option><option value="offline">Offline copies</option><option value="online">Online references</option><option value="local">Local originals</option></select><svg><use href="#i-chevron"></use></svg></label>
             <label class="select-wrap"><span class="sr-only">Filter by format</span><select id="format" aria-label="Filter by format"><option value="all">All formats</option><option value="pdf">PDFs</option><option value="text">Text files</option><option value="archive">Archives</option><option value="image">Images</option><option value="web">Websites</option></select><svg><use href="#i-chevron"></use></svg></label>
             <label class="select-wrap"><span class="sr-only">Sort references</span><select id="sort" aria-label="Sort references"><option value="recommended">Recommended</option><option value="title">Title: A to Z</option><option value="pages">Pages: shortest</option><option value="size">File size: smallest</option></select><svg><use href="#i-chevron"></use></svg></label>
           </div>
@@ -183,6 +187,7 @@
       <ul class="archive-list" id="archive-list"></ul>
       <p class="about-note" id="about-catalog-note">The website indexes filenames, topics, and searchable words in readable PDFs; it does not reproduce PDF text or snippets. Scanned PDFs are still available to open, but their contents may not be searchable. The library is for personal, local use; no public distribution is implied.</p>
       <p class="about-note" id="about-index"></p>
+      <p class="about-note" id="licenses-note" hidden><a href="LICENSES.txt">Read the public redistribution and offline-use notes.</a></p>
     </div>
   </dialog>
 

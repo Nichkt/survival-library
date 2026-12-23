@@ -7,6 +7,8 @@
     "category": "outdoors",
     "publisher": "Ready.gov / FEMA",
     "url": "https://www.ready.gov/kit",
+    "offline": "resources/ready-kit.html",
+    "offlineType": "snapshot",
     "keywords": ["emergency kit", "supplies", "preparedness", "go bag"],
     "featured": 20
   },
@@ -18,6 +20,8 @@
     "category": "field",
     "publisher": "Ready.gov / FEMA",
     "url": "https://www.ready.gov/plan",
+    "offline": "resources/ready-plan.html",
+    "offlineType": "snapshot",
     "keywords": ["family emergency plan", "communication", "evacuation", "preparedness"],
     "featured": 21
   },
@@ -29,17 +33,21 @@
     "category": "water",
     "publisher": "Centers for Disease Control and Prevention",
     "url": "https://www.cdc.gov/water-emergency/about/index.html",
+    "offline": "resources/cdc-water.html",
+    "offlineType": "snapshot",
     "keywords": ["water", "drinking water", "water treatment", "boiling", "disinfection", "filtration"],
     "featured": 22
   },
   {
     "id": "redcross-first-aid",
     "title": "First Aid Steps",
-    "subtitle": "Check, call, and care",
+    "subtitle": "Immediate safety and emergency response",
     "description": "American Red Cross guidance for immediate care and when to call emergency services.",
     "category": "medical",
     "publisher": "American Red Cross",
     "url": "https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps",
+    "offline": "resources/redcross-first-aid.html",
+    "offlineType": "summary",
     "keywords": ["first aid", "emergency care", "CPR", "medical", "911"],
     "featured": 23
   },
@@ -51,6 +59,8 @@
     "category": "shelter",
     "publisher": "Ready.gov / FEMA",
     "url": "https://www.ready.gov/evacuation",
+    "offline": "resources/ready-evacuation.html",
+    "offlineType": "snapshot",
     "keywords": ["evacuation", "shelter", "routes", "emergency planning"],
     "featured": 24
   },
@@ -62,6 +72,8 @@
     "category": "food",
     "publisher": "USDA Food Safety and Inspection Service",
     "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during",
+    "offline": "resources/usda-food.html",
+    "offlineType": "snapshot",
     "keywords": ["food safety", "power outage", "refrigeration", "freezer", "food storage"],
     "featured": 25
   },
@@ -73,6 +85,8 @@
     "category": "field",
     "publisher": "National Weather Service / NOAA",
     "url": "https://www.weather.gov/safety/preparedness",
+    "offline": "resources/noaa-preparedness.html",
+    "offlineType": "snapshot",
     "keywords": ["weather", "alerts", "storms", "floods", "preparedness", "NOAA"],
     "featured": 26
   },
@@ -84,6 +98,8 @@
     "category": "outdoors",
     "publisher": "National Park Service",
     "url": "https://go.nps.gov/leave_no_trace",
+    "offline": "resources/nps-leave-no-trace.html",
+    "offlineType": "snapshot",
     "keywords": ["camping", "outdoors", "wildlife", "leave no trace", "navigation"],
     "featured": 27
   },
@@ -95,6 +111,8 @@
     "category": "shelter",
     "publisher": "Ready.gov / FEMA",
     "url": "https://www.ready.gov/power-outages",
+    "offline": "resources/ready-power.html",
+    "offlineType": "snapshot",
     "keywords": ["power outage", "electricity", "carbon monoxide", "generator", "shelter"],
     "featured": 28
   },
@@ -106,6 +124,8 @@
     "category": "outdoors",
     "publisher": "American Red Cross",
     "url": "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html",
+    "offline": "resources/redcross-kit.html",
+    "offlineType": "summary",
     "keywords": ["survival kit", "supplies", "water", "food", "first aid"],
     "featured": 29
   },
@@ -117,6 +137,8 @@
     "category": "water",
     "publisher": "Centers for Disease Control and Prevention",
     "url": "https://www.cdc.gov/water-emergency/safety/index.html",
+    "offline": "resources/cdc-sanitation.html",
+    "offlineType": "snapshot",
     "keywords": ["sanitation", "hygiene", "disaster", "safe water", "food safety"],
     "featured": 30
   },
@@ -129,17 +151,21 @@
     "publisher": "Federal Emergency Management Agency",
     "url": "https://www.fema.gov/pdf/library/f%26web.pdf",
     "format": "PDF",
+    "offline": "resources/fema-food-water.pdf",
+    "offlineType": "pdf",
     "keywords": ["FEMA", "food", "water", "emergency supplies", "sanitation"],
     "featured": 31
   },
   {
     "id": "hesperian-doctor",
     "title": "Where There Is No Doctor",
-    "subtitle": "A Village Health Care Handbook",
-    "description": "Hesperian's official resource for its widely used community-health handbook.",
+    "subtitle": "Free community-health chapters",
+    "description": "Hesperian's free HealthWiki series for community-health information; no purchase is required.",
     "category": "medical",
     "publisher": "Hesperian Health Guides",
-    "url": "https://store.hesperian.org/products/where-there-is-no-doctor",
+    "url": "https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor",
+    "offline": "resources/hesperian-doctor.html",
+    "offlineType": "summary",
     "keywords": ["community health", "village health", "medical", "Hesperian"],
     "featured": 32
   },
@@ -151,6 +177,8 @@
     "category": "medical",
     "publisher": "Hesperian Health Guides",
     "url": "https://en.hesperian.org/hhg/Where_There_Is_No_Dentist",
+    "offline": "resources/hesperian-dentist.html",
+    "offlineType": "summary",
     "keywords": ["dental", "teeth", "oral health", "Hesperian"],
     "featured": 33
   },
@@ -162,6 +190,8 @@
     "category": "field",
     "publisher": "Ready.gov / FEMA",
     "url": "https://www.ready.gov/publications",
+    "offline": "resources/ready-publications.html",
+    "offlineType": "snapshot",
     "keywords": ["publications", "FEMA", "preparedness", "checklists", "guides"],
     "featured": 34
   }

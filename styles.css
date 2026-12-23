@@ -101,6 +101,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .hero-stats > div + div { padding-left: 19px; border-left: 1px solid #7c96665e; }
 .hero-stats strong { font-size: 13px; color: #f0f3e3; font-weight: 650; }
 .hero-stats span { font-size: 10px; color: #bdcda6; }
+.offline-download { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 13px; margin-top: 19px; }
+.offline-download a { display: inline-flex; align-items: center; gap: 7px; border-radius: 6px; padding: 8px 11px; background: #eaa16b; color: #203b2e; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.offline-download a:hover { background: #f4b887; }
+.offline-download a svg { width: 16px; height: 16px; }
+.offline-download a span { border-left: 1px solid #a6663b; padding-left: 7px; font-size: 9px; }
+.offline-download p { max-width: 340px; margin: 0; color: #d8e0c4; font-size: 10px; line-height: 1.5; }
 
 .quick { display: flex; align-items: center; gap: 13px; margin: 20px 0 32px; min-height: 32px; }
 .quick > span { color: #788570; font-size: 9px; letter-spacing: .8px; font-weight: 700; white-space: nowrap; }
@@ -290,6 +296,9 @@ dialog::backdrop { background: #142b25a8; backdrop-filter: blur(2px); }
   .hero-stats > div + div { padding-left: 13px; }
   .hero-stats strong { font-size: 12px; }
   .hero-stats span { font-size: 9px; }
+  .offline-download { margin-top: 15px; gap: 7px; }
+  .offline-download a { padding: 7px 9px; font-size: 10px; }
+  .offline-download p { font-size: 9px; }
   .quick { margin: 16px 0 25px; gap: 8px; }
   .quick > span { font-size: 8px; }
   .quick > div { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }

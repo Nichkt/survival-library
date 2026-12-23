@@ -932,6 +932,8 @@ def online_documents():
             "path": None,
             "download": None,
             "url": source["url"],
+            "offline": source.get("offline"),
+            "offlineType": source.get("offlineType"),
             "publisher": source["publisher"],
             "name": source["title"],
             "size": 0,
